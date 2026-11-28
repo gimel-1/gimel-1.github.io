@@ -22,6 +22,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-u
 .wrap{max-width:820px;margin:0 auto;padding:22px max(4vw,14px) 60px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
 .sub{color:var(--mut);font-size:14px;margin-top:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:5px}
+.mode{all:unset;cursor:pointer;text-align:center;border-radius:10px;padding:10px 6px;font-weight:700;font-size:16px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.mode small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.mode[aria-selected=true]{background:var(--ink);color:var(--bg)}.mode[aria-selected=true] small{color:inherit;opacity:.75}
+.mode:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+body.board .chk,body.board .fam,body.board .xfer{display:none}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
 .tab{all:unset;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;padding:12px 12px 14px;position:relative;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
 .tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -55,7 +61,10 @@ label.chk input{width:18px;height:18px;accent-color:var(--c)}
 details{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:flex;align-items:center}
 .empty{color:var(--mut);padding:14px 0}
-.xfer{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px 12px}
+.fam{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fam h3{margin:0 0 4px;font-size:16px}.fam .ok{color:var(--class);font-weight:700}
+.fam button{font:500 15px Rubik,system-ui;border:0;border-radius:10px;padding:0 16px;min-height:44px;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:8px}
+.xfer{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px 12px}
 .xrow{display:flex;gap:8px;margin-top:8px}.xrow input{flex:1;font:16px Rubik,system-ui;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr}
 .xrow button{font:500 15px Rubik,system-ui;border:0;border-radius:10px;padding:0 16px;min-height:44px;background:var(--ink);color:var(--bg);cursor:pointer}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:16px}
@@ -68,14 +77,19 @@ summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:
 <div class="wrap">
   <h1>משימות ושיעורי בית · ג1</h1>
   <div class="sub" id="sub"></div>
+  <div class="modes" role="tablist" id="modes">
+    <button class="mode" role="tab" data-m="board">לוח מודעות<small>כל מה שניתן לכיתה</small></button>
+    <button class="mode" role="tab" data-m="diary">היומן שלי<small>מסמנים מה עשינו</small></button>
+  </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <section class="panel" id="panel" role="tabpanel"></section>
-  <details class="xfer"><summary>העברת הסימונים למכשיר אחר</summary>
+  <section class="fam" id="fam"></section>
+  <details class="xfer"><summary>העברת הסימונים למכשיר אחר (בלי סנכרון)</summary>
   <p class="meta">מעתיקים את הקוד כאן, ומדביקים אותו בדף הזה במכשיר השני. שום דבר לא נשמר בשרת.</p>
   <div class="xrow"><input id="xcode" readonly aria-label="הקוד של המכשיר הזה"><button id="xcopy" type="button">העתקה</button></div>
   <div class="xrow"><input id="xin" placeholder="הדביקו כאן קוד ממכשיר אחר" aria-label="קוד ממכשיר אחר"><button id="xload" type="button">טעינה</button></div>
   <div class="meta" id="xmsg" role="status"></div></details>
-  <div class="legend"><span><i style="background:var(--new)"></i>חדש – ניתן ב-4 הימים האחרונים</span><span>"עשיתי" נשמר רק בטלפון/מחשב שלכם</span><span>הקישורים נפתחים עם ההזדהות של התלמיד/ה</span></div>
+  <div class="legend"><span><i style="background:var(--new)"></i>חדש – ניתן ב-4 הימים האחרונים</span><span>הסימונים ביומן נשמרים אצלכם, או בלינק המשפחתי שלכם</span><span>הקישורים נפתחים עם ההזדהות של התלמיד/ה</span></div>
 </div>
 <script>
 {
@@ -92,14 +106,23 @@ const today=new Date();today.setHours(0,0,0,0);
 const days=d=>d?Math.round((new Date(d+'T00:00:00')-today)/864e5):null;
 let mine={};try{mine=JSON.parse(localStorage.getItem('g1-mine')||'{}')}catch(e){}
 const key=t=>t.url+'|'+t.task;
-const isTodo=t=>!mine[key(t)]&&(t.due?days(t.due)>=0:(t.given?days(t.given)>=-14:false));
+const GAS='__GAS__';
+const h8=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const FRE=/^[a-z0-9]{16,40}$/;
+let fam=null;try{const q=new URLSearchParams(location.search).get('family');if(q&&FRE.test(q)){fam=q;localStorage.setItem('g1-family',q)}else{const st=localStorage.getItem('g1-family');if(st&&FRE.test(st))fam=st}}catch(_){}
+let remote=null,syncState='';
+async function pull(){if(!fam||GAS.startsWith('__'))return;try{const r=await fetch(GAS+'?f='+fam,{cache:'no-store'});const j=await r.json();if(j.ok){remote=j.marks||{};syncState='ok'}else syncState='err'}catch(_){syncState='err'}if(typeof render==='function')render()}
+function push(k,v){if(!fam)return;fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f:fam,k:h8(k),v:v?1:0})}).then(r=>r.json()).then(j=>{if(j.ok){remote=j.marks;syncState='ok'}else syncState='err';render()}).catch(()=>{syncState='err';render()})}
+const isMine=t=>fam&&remote?!!remote[h8(key(t))]:!!mine[key(t)];
+const isTodo=t=>(mode==='board'||!isMine(t))&&(t.due?days(t.due)>=0:(t.given?days(t.given)>=-14:false));
 const isNew=t=>isTodo(t)&&t.given&&days(t.given)>=-4;
+let mode='board';try{mode=localStorage.getItem('g1-mode')||(new URLSearchParams(location.search).get('family')?'diary':'board')}catch(_){}
 let cur=location.hash.slice(1);if(!PL.some(p=>p.id===cur))cur='galim';
 function item(t,todo,c){
   const dd=days(t.due);
   const dueTxt=t.due?(todo&&dd!=null&&dd>=0&&dd<=3?`<span class="due">להגשה עד ${fmt(t.due)}${dd===0?' (היום)':dd===1?' (מחר)':''}</span>`:`להגשה עד ${fmt(t.due)}`):'';
   const bits=[t.subject&&`<b>${esc(t.subject)}</b>`,t.given&&`ניתן ${fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
-  const m=mine[key(t)];
+  const m=isMine(t);
   return `<div class="it${todo?' todo':''}${todo&&isNew(t)?' new':''}${m?' mine':''}">
    <div><div class="t">${esc(t.task)}${todo&&isNew(t)?'<span class="badge">חדש</span>':''}</div>
    <div class="meta">${bits}</div></div>
@@ -107,27 +130,45 @@ function item(t,todo,c){
    <label class="chk"><input type="checkbox" data-k="${esc(encodeURIComponent(key(t)))}" ${m?'checked':''}>עשיתי</label></div></div>`;
 }
 function render(){
+  document.body.classList.toggle('board',mode==='board');
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===mode)));
   document.getElementById('tabs').innerHTML=PL.map(p=>{
     const mineT=T.filter(t=>p.locs.includes(t.loc));const todo=mineT.filter(isTodo).length;const nw=mineT.filter(isNew).length;
     return `<button class="tab" role="tab" id="tab-${p.id}" aria-selected="${p.id===cur}" style="--c:${p.c}" data-id="${p.id}">
-      ${nw?`<span class="nw">${nw} חדש</span>`:''}<span class="nm">${p.name}</span><span class="ct">${todo}<small>לעשות</small></span></button>`}).join('');
+      ${nw?`<span class="nw">${nw} חדש</span>`:''}<span class="nm">${p.name}</span><span class="ct">${todo}<small>${mode==='board'?'פתוחות':'לעשות'}</small></span></button>`}).join('');
   const p=PL.find(x=>x.id===cur);const P=document.getElementById('panel');P.style.setProperty('--c',p.c);
   P.setAttribute('aria-labelledby','tab-'+p.id);
   const list=T.filter(t=>p.locs.includes(t.loc));
   const todo=list.filter(isTodo).sort((a,b)=>(isNew(b)-isNew(a))||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0)||((b.given||'')>(a.given||'')?1:-1));
   const done=list.filter(t=>!isTodo(t));
-  let h=`<h2>מה צריך לעשות <span>${todo.length}</span></h2>`;
+  let h=mode==='board'?`<h2>מה ניתן עכשיו <span>${todo.length}</span></h2>`:`<h2>מה עוד לא עשינו <span>${todo.length}</span></h2>`;
   if(!todo.length)h+='<div class="empty">אין כרגע משימות פתוחות כאן 🎉</div>';
   else if(p.id==='classroom'){
     for(const loc of p.locs){const g=todo.filter(t=>t.loc===loc);if(g.length)h+=`<div class="grp">${esc(loc.replace('קלאסרום – ',''))}</div>`+g.map(t=>item(t,true)).join('')}
-    h+='<div class="meta" style="margin-top:8px">שיעורי הבית לקוחים מיומן שיעורי הבית בקלאסרום. סמנו "עשיתי" כשמסיימים.</div>';
+    h+='<div class="meta" style="margin-top:8px">שיעורי הבית לקוחים מיומן שיעורי הבית בקלאסרום.'+(mode==='diary'?' סמנו "עשיתי" כשמסיימים.':'')+'</div>';
   } else h+=todo.map(t=>item(t,true)).join('');
-  h+=`<details><summary>עשיתי / ישן (${done.length})</summary>${done.map(t=>item(t,false)).join('')||'<div class="empty">אין</div>'}</details>`;
+  h+=`<details><summary>${mode==='board'?'ישן':'עשינו / ישן'} (${done.length})</summary>${done.map(t=>item(t,false)).join('')||'<div class="empty">אין</div>'}</details>`;
   P.innerHTML=h;
+  const F=document.getElementById('fam');
+  F.hidden=GAS.startsWith('__');
+  if(F.hidden){}else if(fam){const link=location.origin+location.pathname+'?family='+fam;
+    F.innerHTML=`<h3>סנכרון משפחתי ${syncState==='ok'?'<span class="ok">פעיל ✓</span>':syncState==='err'?'<span class="due">אין חיבור כרגע</span>':''}</h3><div class="meta">כל מכשיר שפותח את הלינק הזה רואה את אותם סימונים. שלחו אותו רק בתוך המשפחה.</div><div class="xrow"><input id="flink" readonly value="${esc(link)}"><button id="fcopy" type="button">העתקה</button></div><button id="foff" type="button" style="background:transparent;color:var(--mut);padding:0">ביטול הסנכרון במכשיר הזה</button>`;
+  } else {
+    F.innerHTML=`<h3>סנכרון בין הטלפונים במשפחה</h3><div class="meta">רוצים שהסימונים של הילד, אבא ואמא יהיו זהים? יוצרים לינק משפחתי ופותחים אותו בכל המכשירים. בלי חשבון ובלי פרטים אישיים.</div><button id="fnew" type="button">יצירת לינק משפחתי</button>`;
+  }
 }
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;try{localStorage.setItem('g1-mode',mode)}catch(_){}render()});
+document.getElementById('fam').addEventListener('click',async e=>{
+  if(e.target.id==='fnew'){const a=new Uint8Array(16);crypto.getRandomValues(a);fam=Array.from(a,b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');try{localStorage.setItem('g1-family',fam)}catch(_){}
+    history.replaceState(null,'','?family='+fam+location.hash);await pull();
+    for(const k of Object.keys(mine)){if(!remote[h8(k)])push(k,true)}}
+  if(e.target.id==='fcopy'){const i=document.getElementById('flink');try{await navigator.clipboard.writeText(i.value);e.target.textContent='הועתק'}catch(_){i.select()}}
+  if(e.target.id==='foff'){fam=null;remote=null;try{localStorage.removeItem('g1-family')}catch(_){}history.replaceState(null,'',location.pathname+location.hash);render()}
+});
+window.addEventListener('focus',pull);setInterval(pull,60000);pull();
 document.getElementById('sub').textContent='עודכן: '+D.updated;
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;try{history.replaceState(null,'','#'+cur)}catch(_){location.hash=cur}render()});
-document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}render()});
+document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}if(fam&&remote){cb.checked?remote[h8(k)]=1:delete remote[h8(k)];push(k,cb.checked)}render()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PL.some(p=>p.id===h)){cur=h;render()}});
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const showCode=()=>{document.getElementById('xcode').value=Object.keys(mine).length?enc(mine):''};
