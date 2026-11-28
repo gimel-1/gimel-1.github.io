@@ -93,7 +93,8 @@ summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:
 </div>
 <script>
 {
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(D=>{
+Promise.all([fetch('data.json?'+Date.now()).then(r=>r.json()),fetch('classroom.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([D,C])=>{
+if(C&&Array.isArray(C.tasks)&&C.tasks.length){const keep=D.tasks.filter(t=>!t.loc.startsWith('קלאסרום'));D.tasks=keep.concat(C.tasks);D.updated=C.updated}
 const T=D.tasks;
 const PL=[
  {id:'galim',name:'גלים פרו',c:'var(--galim)',locs:['גלים פרו']},
