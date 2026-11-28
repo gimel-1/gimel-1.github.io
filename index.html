@@ -28,6 +28,10 @@ h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:800;text
 .mode[aria-selected=true]{background:var(--ink);color:var(--bg)}.mode[aria-selected=true] small{color:inherit;opacity:.75}
 .mode:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 body.board .chk,body.board .fam,body.board .xfer{display:none}
+.subs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.sj{all:unset;cursor:pointer;flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:14px;min-height:20px}
+.sj[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sj:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
 .tab{all:unset;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;padding:12px 12px 14px;position:relative;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
 .tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -81,14 +85,10 @@ summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:
     <button class="mode" role="tab" data-m="board">לוח מודעות<small>כל מה שניתן לכיתה</small></button>
     <button class="mode" role="tab" data-m="diary">היומן שלי<small>מסמנים מה עשינו</small></button>
   </div>
+  <div class="subs" id="subs" aria-label="סינון לפי מקצוע"></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <section class="panel" id="panel" role="tabpanel"></section>
   <section class="fam" id="fam"></section>
-  <details class="xfer"><summary>העברת הסימונים למכשיר אחר (בלי סנכרון)</summary>
-  <p class="meta">מעתיקים את הקוד כאן, ומדביקים אותו בדף הזה במכשיר השני. שום דבר לא נשמר בשרת.</p>
-  <div class="xrow"><input id="xcode" readonly aria-label="הקוד של המכשיר הזה"><button id="xcopy" type="button">העתקה</button></div>
-  <div class="xrow"><input id="xin" placeholder="הדביקו כאן קוד ממכשיר אחר" aria-label="קוד ממכשיר אחר"><button id="xload" type="button">טעינה</button></div>
-  <div class="meta" id="xmsg" role="status"></div></details>
   <div class="legend"><span><i style="background:var(--new)"></i>חדש – ניתן ב-4 הימים האחרונים</span><span>הסימונים ביומן נשמרים אצלכם, או בלינק המשפחתי שלכם</span><span>הקישורים נפתחים עם ההזדהות של התלמיד/ה</span></div>
 </div>
 <script>
@@ -117,11 +117,15 @@ const isMine=t=>fam&&remote?!!remote[h8(key(t))]:!!mine[key(t)];
 const isTodo=t=>(mode==='board'||!isMine(t))&&(t.due?days(t.due)>=0:(t.given?days(t.given)>=-14:false));
 const isNew=t=>isTodo(t)&&t.given&&days(t.given)>=-4;
 let mode='board';try{mode=localStorage.getItem('g1-mode')||(new URLSearchParams(location.search).get('family')?'diary':'board')}catch(_){}
+const SUBJ={'עברית':'שפה','מדע וטכנולוגיה':'מדעים'};
+const subj=t=>SUBJ[t.subject]||t.subject||'אחר';
+let fsub='';try{fsub=localStorage.getItem('g1-sub')||''}catch(_){}
+const inSub=t=>!fsub||subj(t)===fsub;
 let cur=location.hash.slice(1);if(!PL.some(p=>p.id===cur))cur='galim';
 function item(t,todo,c){
   const dd=days(t.due);
   const dueTxt=t.due?(todo&&dd!=null&&dd>=0&&dd<=3?`<span class="due">להגשה עד ${fmt(t.due)}${dd===0?' (היום)':dd===1?' (מחר)':''}</span>`:`להגשה עד ${fmt(t.due)}`):'';
-  const bits=[t.subject&&`<b>${esc(t.subject)}</b>`,t.given&&`ניתן ${fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
+  const bits=[`<b>${esc(subj(t))}</b>`,t.given&&`ניתן ${fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
   const m=isMine(t);
   return `<div class="it${todo?' todo':''}${todo&&isNew(t)?' new':''}${m?' mine':''}">
    <div><div class="t">${esc(t.task)}${todo&&isNew(t)?'<span class="badge">חדש</span>':''}</div>
@@ -132,13 +136,17 @@ function item(t,todo,c){
 function render(){
   document.body.classList.toggle('board',mode==='board');
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===mode)));
+  const order=['מתמטיקה','שפה','אנגלית','מדעים','תנ"ך','תורה','מסע עולמי','באים בטוב'];
+  const subs=[...new Set(T.filter(t=>t.loc!=='קלאסרום – שנה שעברה').map(subj))].sort((a,b)=>{const i=order.indexOf(a),j=order.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,'he')});
+  if(fsub&&!subs.includes(fsub))fsub='';
+  document.getElementById('subs').innerHTML=['',...subs].map(x=>`<button class="sj" type="button" aria-pressed="${x===fsub}" data-s="${esc(x)}">${x?esc(x):'כל המקצועות'}</button>`).join('');
   document.getElementById('tabs').innerHTML=PL.map(p=>{
-    const mineT=T.filter(t=>p.locs.includes(t.loc));const todo=mineT.filter(isTodo).length;const nw=mineT.filter(isNew).length;
+    const mineT=T.filter(t=>p.locs.includes(t.loc)&&inSub(t));const todo=mineT.filter(isTodo).length;const nw=mineT.filter(isNew).length;
     return `<button class="tab" role="tab" id="tab-${p.id}" aria-selected="${p.id===cur}" style="--c:${p.c}" data-id="${p.id}">
       ${nw?`<span class="nw">${nw} חדש</span>`:''}<span class="nm">${p.name}</span><span class="ct">${todo}<small>${mode==='board'?'פתוחות':'לעשות'}</small></span></button>`}).join('');
   const p=PL.find(x=>x.id===cur);const P=document.getElementById('panel');P.style.setProperty('--c',p.c);
   P.setAttribute('aria-labelledby','tab-'+p.id);
-  const list=T.filter(t=>p.locs.includes(t.loc));
+  const list=T.filter(t=>p.locs.includes(t.loc)&&inSub(t));
   const todo=list.filter(isTodo).sort((a,b)=>(isNew(b)-isNew(a))||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0)||((b.given||'')>(a.given||'')?1:-1));
   const done=list.filter(t=>!isTodo(t));
   let h=mode==='board'?`<h2>מה ניתן עכשיו <span>${todo.length}</span></h2>`:`<h2>מה עוד לא עשינו <span>${todo.length}</span></h2>`;
@@ -157,6 +165,7 @@ function render(){
     F.innerHTML=`<h3>סנכרון בין הטלפונים במשפחה</h3><div class="meta">רוצים שהסימונים של הילד, אבא ואמא יהיו זהים? יוצרים לינק משפחתי ופותחים אותו בכל המכשירים. בלי חשבון ובלי פרטים אישיים.</div><button id="fnew" type="button">יצירת לינק משפחתי</button>`;
   }
 }
+document.getElementById('subs').addEventListener('click',e=>{const b=e.target.closest('.sj');if(!b)return;fsub=b.dataset.s;try{localStorage.setItem('g1-sub',fsub)}catch(_){}render()});
 document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;try{localStorage.setItem('g1-mode',mode)}catch(_){}render()});
 document.getElementById('fam').addEventListener('click',async e=>{
   if(e.target.id==='fnew'){const a=new Uint8Array(16);crypto.getRandomValues(a);fam=Array.from(a,b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');try{localStorage.setItem('g1-family',fam)}catch(_){}
@@ -170,11 +179,6 @@ document.getElementById('sub').textContent='עודכן: '+D.updated;
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;try{history.replaceState(null,'','#'+cur)}catch(_){location.hash=cur}render()});
 document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}if(fam&&remote){cb.checked?remote[h8(k)]=1:delete remote[h8(k)];push(k,cb.checked)}render()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PL.some(p=>p.id===h)){cur=h;render()}});
-const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const showCode=()=>{document.getElementById('xcode').value=Object.keys(mine).length?enc(mine):''};
-document.querySelector('.xfer').addEventListener('toggle',showCode);
-document.getElementById('xcopy').addEventListener('click',async()=>{showCode();const m=document.getElementById('xmsg');try{await navigator.clipboard.writeText(document.getElementById('xcode').value);m.textContent='הקוד הועתק'}catch(_){document.getElementById('xcode').select();m.textContent='סמנו את הקוד והעתיקו ידנית'}});
-document.getElementById('xload').addEventListener('click',()=>{const m=document.getElementById('xmsg');try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('xin').value.trim()))));Object.assign(mine,o);localStorage.setItem('g1-mine',JSON.stringify(mine));m.textContent='הסימונים נטענו';render();showCode()}catch(_){m.textContent='הקוד לא תקין'}});
 render();
 }).catch(()=>{document.getElementById('panel').textContent='לא הצלחתי לטעון את הנתונים';});
 }
