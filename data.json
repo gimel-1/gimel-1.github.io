@@ -1,0 +1,590 @@
+{
+"updated": "2026-11-28 09:30",
+"tasks": [
+{
+"loc": "גלים פרו",
+"given": "2026-11-18",
+"task": "Smile 2.1 - Reading and Vocabulary",
+"subject": "אנגלית",
+"due": "2026-11-30",
+"url": "https://pro.galim.org.il/english/unit/98680?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-11-18",
+"task": "Smile 2.1 - Letters",
+"subject": "אנגלית",
+"due": "2026-11-30",
+"url": "https://pro.galim.org.il/english/unit/171201?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-17",
+"task": "Smile 1.4 - Letters",
+"subject": "אנגלית",
+"due": "2026-11-14",
+"url": "https://pro.galim.org.il/english/unit/171199?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-17",
+"task": "Smile 1.4 - Reading and Vocabulary",
+"subject": "אנגלית",
+"due": "2026-11-14",
+"url": "https://pro.galim.org.il/english/unit/98269?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-16",
+"task": "בראשית כ\"ז - חלק א: התחבולה",
+"subject": "תנ\"ך",
+"due": "2026-10-24",
+"url": "https://pro.galim.org.il/mikra/unit/35021?lang=he",
+"teacher": null
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-15",
+"task": "בראשית כ\"ה - לידת יעקב ועשו",
+"subject": "תנ\"ך",
+"due": "2026-10-23",
+"url": "https://pro.galim.org.il/mikra/unit/32703?lang=he",
+"teacher": null
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-12",
+"task": "המבנה העשרוני – תרגול ומשחקים עם עקשני והפוכי",
+"subject": "מתמטיקה",
+"due": "2026-10-31",
+"url": "https://pro.galim.org.il/math/unit/45352?lang=he",
+"teacher": "גלית לוי"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-10",
+"task": "Smile 1.3 - Reading and Vocabulary",
+"subject": "אנגלית",
+"due": "2026-11-01",
+"url": "https://pro.galim.org.il/english/unit/97764?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-10",
+"task": "Smile 1.3 - Letters",
+"subject": "אנגלית",
+"due": "2026-11-01",
+"url": "https://pro.galim.org.il/english/unit/171198?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-10-09",
+"task": "בראשית כ\"ד - עבד אברהם יוצא לדרך",
+"subject": "תנ\"ך",
+"due": null,
+"url": "https://pro.galim.org.il/mikra/unit/55752?lang=he",
+"teacher": null
+},
+{
+"loc": "גלים פרו",
+"given": "2026-09-19",
+"task": "הכרת המספרים עד 1,000",
+"subject": "מתמטיקה",
+"due": "2026-10-10",
+"url": "https://pro.galim.org.il/math/unit/98528?lang=he",
+"teacher": "גלית לוי"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-09-19",
+"task": "Smile 1.2 - Letters",
+"subject": "אנגלית",
+"due": "2026-10-10",
+"url": "https://pro.galim.org.il/english/unit/171197?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-09-19",
+"task": "Smile 1.1 - Letters",
+"subject": "אנגלית",
+"due": "2026-10-10",
+"url": "https://pro.galim.org.il/english/unit/171140?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "גלים פרו",
+"given": "2026-09-19",
+"task": "Jump in with JJ Review Activity",
+"subject": "אנגלית",
+"due": "2026-10-10",
+"url": "https://pro.galim.org.il/english/unit/97238?lang=he",
+"teacher": "תמר מירן קלמוס"
+},
+{
+"loc": "אופק",
+"given": "2026-11-08",
+"task": "משטחי עשר – חיבור עם המרה עד אלף",
+"subject": "מתמטיקה",
+"due": "2026-12-05",
+"url": "https://lo.cet.ac.il/player/?task=92ff1cf3-8fa2-4b76-935c-7b722ea07cb9&sitekey=ebag",
+"teacher": "גלית לוי"
+},
+{
+"loc": "אופק",
+"given": null,
+"task": "תכונות חומרים – מגנטיות",
+"subject": "מדע וטכנולוגיה",
+"due": null,
+"url": "https://lo.cet.ac.il/player/?task=65c94590-2166-43a3-939d-bae155dba231&sitekey=ebag",
+"teacher": "אורית אורי"
+},
+{
+"loc": "אופק",
+"given": null,
+"task": "סוכות - סימנים ומנהגים",
+"subject": "עברית",
+"due": null,
+"url": "https://lo.cet.ac.il/player/?task=860cdec5-e1d0-4365-a0a3-39c67499c582&sitekey=ebag",
+"teacher": "גלית לוי"
+},
+{
+"loc": "אופק",
+"given": null,
+"task": "סליחה - שטף קריאה",
+"subject": "עברית",
+"due": null,
+"url": "https://lo.cet.ac.il/player/?task=03be4cf6-e228-4c2c-9209-af63d8b234b8&sitekey=ebag",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-26",
+"task": "מדע וטכנולוגיה – עמוד 33 שאלות 1-5",
+"subject": "מדעים",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MTUwNTQzOTla/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-24",
+"task": "שטף קריאה – טביעת אצבע, 3 חתימות",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MDgyNDM4ODBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-24",
+"task": "להביא בקבוקי פלסטיק גדולים להפסקה פעילה",
+"subject": "ציוד",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MDgyNDM4ODBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-23",
+"task": "דף שאלות מילוליות מס' 3 – לסיים",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MDM1MjY2MzBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-23",
+"task": "להעתיק למחברת \"מעשה בשלולית\" + טבלה של הווה, עבר ועתיד",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MDM1MjY2MzBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-23",
+"task": "חוברת גדולה – עמוד 60",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU2MDM1MjY2MzBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-19",
+"task": "משימה מהלוח",
+"subject": "תורה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1OTA4NTk2NTRa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-19",
+"task": "עמוד 28 שאלות 1+2",
+"subject": "מדעים",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1OTA4NTk2NTRa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-18",
+"task": "חוברת גדולה – עמוד 58",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1ODUzNzY1ODFa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-18",
+"task": "חוברת קטנה – עמוד 6",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1ODUzNzY1ODFa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-18",
+"task": "דף שאלות מילוליות – לסיים הכול",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1ODUzNzY1ODFa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-17",
+"task": "דפי עבודה עד עמוד 5",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1Nzk0MDI5OTNa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-17",
+"task": "עמוד 12 – לענות במחברת",
+"subject": "מסע עולמי",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1Nzk0MDI5OTNa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-17",
+"task": "משימת מפה – כפר סבא",
+"subject": "מסע עולמי",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1Nzk0MDI5OTNa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-16",
+"task": "עמודים 127-128 ועמודים 55-56",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NzM0Mzk3ODRa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-16",
+"task": "דפי חזרה למבחן – עמודים 1-2",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NzM0Mzk3ODRa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-15",
+"task": "חוברת השבחה 1 – עמוד 100 סעיף 13, עמוד 93 סעיף 4",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MTYyODM3MzMxMTk1/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-15",
+"task": "דף עבודה כפל וחילוק",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MTYyODM3Mzk4NDYz/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-12",
+"task": "עמוד 27 – קטע קריאה + שאלות 1-5",
+"subject": "מדעים",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NjA1ODQzMjNa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-12",
+"task": "להעתיק מהלוח",
+"subject": "תנ\"ך",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NjA1ODQzMjNa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-11",
+"task": "משימה במחברת (משימה לשונית מהלוח)",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MTYyODI2NTUwMjY3/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-11",
+"task": "דף שאלות מילוליות + דף \"מי אני?\" – לסיים",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NTUwODY2NjVa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-10",
+"task": "דף עבודה חג הסיגד – משימות א, ב, שאלות, נכון/לא נכון",
+"subject": "מסע עולמי",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NTA3NDg4NTZa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-09",
+"task": "דף שאלות מילוליות – שאלות 1-10 לסיים בבית",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MTYyODIwNjc5MDYy/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-09",
+"task": "שטף קריאה – \"עכבר העיר\"",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MTYyODIwNjc5MDYy/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-09",
+"task": "עמודים 40-42",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MTYyODIwNjc5MDYy/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-08",
+"task": "עמוד 19 – טבלת שעות שינה",
+"subject": "באים בטוב",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1NDEzMDU4MzRa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-05",
+"task": "לסיים משימת סמיילים",
+"subject": "תורה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MzI2NDkwMzZa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-05",
+"task": "עמוד 25 – טבלה",
+"subject": "מדעים",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MzI2NDkwMzZa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-04",
+"task": "חוברת גדולה – עמוד 38",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1Mjk3ODg2MTJa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-04",
+"task": "השבחה 1 – עמודים 86-89",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1Mjk3ODg2MTJa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-03",
+"task": "עמודים 81-85",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/ODk3MzA3MDE2NDIy/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-02",
+"task": "משימה בשפה – הבנת הוראות ושפת ציווי (להעתיק למחברת)",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjU1MjIzODUzNDZa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-02",
+"task": "עמודים 76-80",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MjAyMjk4MjBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-02",
+"task": "מחברת קטנה – עמוד 38",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MjAyMjk4MjBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-02",
+"task": "חוברת גדולה – עמודים 176-187",
+"subject": "אנגלית",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MjAyMjk4MjBa/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-01",
+"task": "לסיים דף עבודה \"משימת הוראות\"",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjU1MDc5MTE4NjZa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-01",
+"task": "השבחה 1 – עמודים 71-74",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MTc1MDQ3NTha/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – שיעורי בית",
+"given": "2026-11-01",
+"task": "\"ישראל הבית שלנו\" – עמוד 9 שאלות 1, 2",
+"subject": "מסע עולמי",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/p/MjU1MTc1MDQ3NTha/details",
+"teacher": null
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-11-17",
+"task": "מה הסופגניה העדיפה עליכם? (טופס)",
+"subject": "כיתה ג1",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/a/MjU1NzgyMzQzNjBa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-11-17",
+"task": "דפי חזרה למבחן במתמטיקה – קובץ 2",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MTYyODQ2MzI5NTA1/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-11-13",
+"task": "מה הצבע הכי אהוב עליכם? (שאלה)",
+"subject": "כיתה ג1",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/sa/MjU1NjM5OTQ0MjVa/details",
+"teacher": "נועה צור"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-11-07",
+"task": "טקסט ארגון מידע – 'הקייטנה'",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjU1NDAzMjQ4ODFa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-10-19",
+"task": "משימה מהלוח – יצחק רבין (במחברת שפה)",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjU0ODU1NTI4MjZa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-10-12",
+"task": "משימה מהלוח – שורשים ומשפחות מילים",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjU0NjQxMzA4NjFa/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-09-09",
+"task": "משימה בשפה – חשבון נפש",
+"subject": "שפה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MTYyNjcyNTc1MzY5/details",
+"teacher": "גלית לוי"
+},
+{
+"loc": "קלאסרום – מטלות",
+"given": "2026-09-07",
+"task": "משימה לבית – מהלוח",
+"subject": "מתמטיקה",
+"due": null,
+"url": "https://classroom.google.com/c/MjIzMjcyMTYwNTZa/m/MjUzNDExMTQyMjda/details",
+"teacher": "גלית לוי"
+}
+]
+}

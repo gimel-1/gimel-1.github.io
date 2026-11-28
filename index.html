@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משימות ושיעורי בית · ג1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm parent's checklist, quick to scan on a phone
+   IDEA: a school binder with coloured divider tabs, one per platform
+   PICTURE: the tab strip with big open-task counters is the first screen
+   COLOUR and TYPE: paper white, ink navy, per-platform tab colours, one coral "new" accent; Rubik
+   LAYOUT: title row, divider tabs, then "לעשות" list, then folded "בוצע" */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f1ea,#14171c);--paper:light-dark(#fffdf8,#1c2027);--ink:light-dark(#18233a,#e9edf3);
+ --mut:light-dark(#69707d,#9aa3b2);--line:light-dark(#e3ddd0,#2c323c);--new:#ff5a3c;
+ --galim:light-dark(#0f8b8d,#3cc3c5);--ofek:light-dark(#5b3fd1,#9d88ff);--class:light-dark(#1e7d3a,#5fd07f);--old:light-dark(#8a8f98,#7c8592)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.sub{color:var(--mut);font-size:14px;margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0}
+.tab{all:unset;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;padding:12px 12px 14px;position:relative;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tab .nm{font-weight:700;font-size:15px}
+.tab .ct{order:3;font-size:34px;font-weight:800;line-height:1}
+.tab .ct small{font-size:13px;font-weight:500;color:var(--mut);margin-inline-start:4px}
+.tab .nw{position:static;align-self:flex-start;margin-top:4px;order:2;background:var(--new);color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 8px}
+.tab::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:14px 14px 0 0;background:var(--c)}
+.tab[aria-selected=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.tab[aria-selected=true] .ct small{color:#ffffffcc}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:16px clamp(12px,3vw,22px) 22px;border-top:4px solid var(--c)}
+h2{font-size:17px;margin:6px 0 10px;display:flex;gap:8px;align-items:baseline}
+h2 span{color:var(--mut);font-weight:500;font-size:14px}
+.grp{font-size:13px;color:var(--mut);margin:16px 0 6px;font-weight:500}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.it:first-of-type{border-top:0}
+.it.todo{padding-inline-start:12px;border-inline-start:4px solid var(--c);margin-top:6px;border-top:0;background:light-dark(#00000004,#ffffff06);border-radius:8px}
+.it.new{border-inline-start-color:var(--new);background:light-dark(#ff5a3c12,#ff5a3c1c)}
+.t{font-weight:500;font-size:16px}
+.badge{display:inline-block;background:var(--new);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:2px}
+.meta{color:var(--mut);font-size:13px;margin-top:3px}
+.meta b{color:var(--ink);font-weight:500}
+.due{color:var(--new);font-weight:700}
+.side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+a.go{background:var(--c);color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+label.chk{font-size:12px;color:var(--mut);display:flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer}
+label.chk input{width:18px;height:18px;accent-color:var(--c)}
+.it.mine{opacity:.5}
+.st{font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap;background:light-dark(#00000010,#ffffff14)}
+details{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:flex;align-items:center}
+.empty{color:var(--mut);padding:14px 0}
+.xfer{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px 12px}
+.xrow{display:flex;gap:8px;margin-top:8px}.xrow input{flex:1;font:16px Rubik,system-ui;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr}
+.xrow button{font:500 15px Rubik,system-ui;border:0;border-radius:10px;padding:0 16px;min-height:44px;background:var(--ink);color:var(--bg);cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+@media(max-width:520px){.tab{min-height:84px;padding:10px 8px 12px}.tab .ct{font-size:28px}.tab .nm{font-size:13px}.it{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>משימות ושיעורי בית · ג1</h1>
+  <div class="sub" id="sub"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <section class="panel" id="panel" role="tabpanel"></section>
+  <details class="xfer"><summary>העברת הסימונים למכשיר אחר</summary>
+  <p class="meta">מעתיקים את הקוד כאן, ומדביקים אותו בדף הזה במכשיר השני. שום דבר לא נשמר בשרת.</p>
+  <div class="xrow"><input id="xcode" readonly aria-label="הקוד של המכשיר הזה"><button id="xcopy" type="button">העתקה</button></div>
+  <div class="xrow"><input id="xin" placeholder="הדביקו כאן קוד ממכשיר אחר" aria-label="קוד ממכשיר אחר"><button id="xload" type="button">טעינה</button></div>
+  <div class="meta" id="xmsg" role="status"></div></details>
+  <div class="legend"><span><i style="background:var(--new)"></i>חדש – ניתן ב-4 הימים האחרונים</span><span>"עשיתי" נשמר רק בטלפון/מחשב שלכם</span><span>הקישורים נפתחים עם ההזדהות של התלמיד/ה</span></div>
+</div>
+<script>
+{
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(D=>{
+const T=D.tasks;
+const PL=[
+ {id:'galim',name:'גלים פרו',c:'var(--galim)',locs:['גלים פרו']},
+ {id:'ofek',name:'אופק',c:'var(--ofek)',locs:['אופק']},
+ {id:'classroom',name:'קלאסרום',c:'var(--class)',locs:['קלאסרום – שיעורי בית','קלאסרום – מטלות']}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${+dd}.${+m}`};
+const today=new Date();today.setHours(0,0,0,0);
+const days=d=>d?Math.round((new Date(d+'T00:00:00')-today)/864e5):null;
+let mine={};try{mine=JSON.parse(localStorage.getItem('g1-mine')||'{}')}catch(e){}
+const key=t=>t.url+'|'+t.task;
+const isTodo=t=>!mine[key(t)]&&(t.due?days(t.due)>=0:(t.given?days(t.given)>=-14:false));
+const isNew=t=>isTodo(t)&&t.given&&days(t.given)>=-4;
+let cur=location.hash.slice(1);if(!PL.some(p=>p.id===cur))cur='galim';
+function item(t,todo,c){
+  const dd=days(t.due);
+  const dueTxt=t.due?(todo&&dd!=null&&dd>=0&&dd<=3?`<span class="due">להגשה עד ${fmt(t.due)}${dd===0?' (היום)':dd===1?' (מחר)':''}</span>`:`להגשה עד ${fmt(t.due)}`):'';
+  const bits=[t.subject&&`<b>${esc(t.subject)}</b>`,t.given&&`ניתן ${fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
+  const m=mine[key(t)];
+  return `<div class="it${todo?' todo':''}${todo&&isNew(t)?' new':''}${m?' mine':''}">
+   <div><div class="t">${esc(t.task)}${todo&&isNew(t)?'<span class="badge">חדש</span>':''}</div>
+   <div class="meta">${bits}</div></div>
+   <div class="side">${t.url?`<a class="go" href="${esc(t.url)}" target="_blank" rel="noopener">לפתיחה</a>`:''}
+   <label class="chk"><input type="checkbox" data-k="${esc(encodeURIComponent(key(t)))}" ${m?'checked':''}>עשיתי</label></div></div>`;
+}
+function render(){
+  document.getElementById('tabs').innerHTML=PL.map(p=>{
+    const mineT=T.filter(t=>p.locs.includes(t.loc));const todo=mineT.filter(isTodo).length;const nw=mineT.filter(isNew).length;
+    return `<button class="tab" role="tab" id="tab-${p.id}" aria-selected="${p.id===cur}" style="--c:${p.c}" data-id="${p.id}">
+      ${nw?`<span class="nw">${nw} חדש</span>`:''}<span class="nm">${p.name}</span><span class="ct">${todo}<small>לעשות</small></span></button>`}).join('');
+  const p=PL.find(x=>x.id===cur);const P=document.getElementById('panel');P.style.setProperty('--c',p.c);
+  P.setAttribute('aria-labelledby','tab-'+p.id);
+  const list=T.filter(t=>p.locs.includes(t.loc));
+  const todo=list.filter(isTodo).sort((a,b)=>(isNew(b)-isNew(a))||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0)||((b.given||'')>(a.given||'')?1:-1));
+  const done=list.filter(t=>!isTodo(t));
+  let h=`<h2>מה צריך לעשות <span>${todo.length}</span></h2>`;
+  if(!todo.length)h+='<div class="empty">אין כרגע משימות פתוחות כאן 🎉</div>';
+  else if(p.id==='classroom'){
+    for(const loc of p.locs){const g=todo.filter(t=>t.loc===loc);if(g.length)h+=`<div class="grp">${esc(loc.replace('קלאסרום – ',''))}</div>`+g.map(t=>item(t,true)).join('')}
+    h+='<div class="meta" style="margin-top:8px">שיעורי הבית לקוחים מיומן שיעורי הבית בקלאסרום. סמנו "עשיתי" כשמסיימים.</div>';
+  } else h+=todo.map(t=>item(t,true)).join('');
+  h+=`<details><summary>עשיתי / ישן (${done.length})</summary>${done.map(t=>item(t,false)).join('')||'<div class="empty">אין</div>'}</details>`;
+  P.innerHTML=h;
+}
+document.getElementById('sub').textContent='עודכן: '+D.updated;
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;try{history.replaceState(null,'','#'+cur)}catch(_){location.hash=cur}render()});
+document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}render()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PL.some(p=>p.id===h)){cur=h;render()}});
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const showCode=()=>{document.getElementById('xcode').value=Object.keys(mine).length?enc(mine):''};
+document.querySelector('.xfer').addEventListener('toggle',showCode);
+document.getElementById('xcopy').addEventListener('click',async()=>{showCode();const m=document.getElementById('xmsg');try{await navigator.clipboard.writeText(document.getElementById('xcode').value);m.textContent='הקוד הועתק'}catch(_){document.getElementById('xcode').select();m.textContent='סמנו את הקוד והעתיקו ידנית'}});
+document.getElementById('xload').addEventListener('click',()=>{const m=document.getElementById('xmsg');try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('xin').value.trim()))));Object.assign(mine,o);localStorage.setItem('g1-mine',JSON.stringify(mine));m.textContent='הסימונים נטענו';render();showCode()}catch(_){m.textContent='הקוד לא תקין'}});
+render();
+}).catch(()=>{document.getElementById('panel').textContent='לא הצלחתי לטעון את הנתונים';});
+}
+</script>
+</body>
+</html>
