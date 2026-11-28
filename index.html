@@ -118,7 +118,7 @@ const isMine=t=>fam&&remote?!!remote[h8(key(t))]:!!mine[key(t)];
 const isTodo=t=>(mode==='board'||!isMine(t))&&(t.due?days(t.due)>=0:(t.given?days(t.given)>=-14:false));
 const isNew=t=>isTodo(t)&&t.given&&days(t.given)>=-4;
 let mode='board';try{mode=localStorage.getItem('g1-mode')||(new URLSearchParams(location.search).get('family')?'diary':'board')}catch(_){}
-const SUBJ={'עברית':'שפה','מדע וטכנולוגיה':'מדעים'};
+const SUBJ={'עברית':'שפה','מדע וטכנולוגיה':'מדעים','תנך':'תנ"ך'};
 const subj=t=>SUBJ[t.subject]||t.subject||'אחר';
 let fsub='';try{fsub=localStorage.getItem('g1-sub')||''}catch(_){}
 const inSub=t=>!fsub||subj(t)===fsub;
@@ -181,7 +181,7 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}if(fam&&remote){cb.checked?remote[h8(k)]=1:delete remote[h8(k)];push(k,cb.checked)}render()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PL.some(p=>p.id===h)){cur=h;render()}});
 render();
-}).catch(()=>{document.getElementById('panel').textContent='לא הצלחתי לטעון את הנתונים';});
+}).catch(err=>{console.error(err);document.getElementById('panel').textContent='לא הצלחתי לטעון את הנתונים';});
 }
 </script>
 </body>
