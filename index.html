@@ -176,7 +176,7 @@ document.getElementById('fam').addEventListener('click',async e=>{
   if(e.target.id==='foff'){fam=null;remote=null;try{localStorage.removeItem('g1-family')}catch(_){}history.replaceState(null,'',location.pathname+location.hash);render()}
 });
 window.addEventListener('focus',pull);setInterval(pull,60000);pull();
-document.getElementById('sub').textContent='עודכן: '+D.updated;
+document.getElementById('sub').textContent='שינוי אחרון: '+D.updated+' · נבדק אוטומטית כל שעה';
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.id;try{history.replaceState(null,'','#'+cur)}catch(_){location.hash=cur}render()});
 document.getElementById('panel').addEventListener('change',e=>{const cb=e.target;if(!cb.dataset||!cb.dataset.k)return;const k=decodeURIComponent(cb.dataset.k);cb.checked?mine[k]=1:delete mine[k];try{localStorage.setItem('g1-mine',JSON.stringify(mine))}catch(_){}if(fam&&remote){cb.checked?remote[h8(k)]=1:delete remote[h8(k)];push(k,cb.checked)}render()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PL.some(p=>p.id===h)){cur=h;render()}});
