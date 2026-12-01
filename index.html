@@ -56,6 +56,7 @@ h2 span{color:var(--mut);font-weight:500;font-size:14px}
 .meta b{color:var(--ink);font-weight:500}
 .due{color:var(--new);font-weight:700}
 .side{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fl a{font-size:13px;color:var(--ink,inherit);background:rgba(127,127,127,.15);border-radius:8px;padding:4px 9px;text-decoration:none}
 a.go{background:var(--c);color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
 a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 label.chk{font-size:12px;color:var(--mut);display:flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer}
@@ -125,6 +126,7 @@ const subj=t=>SUBJ[t.subject]||t.subject||'אחר';
 let fsub='';try{fsub=localStorage.getItem('g1-sub')||''}catch(_){}
 const inSub=t=>!fsub||subj(t)===fsub;
 let cur=location.hash.slice(1);if(!PL.some(p=>p.id===cur))cur='galim';
+function files(t){const f=(t.files||[]).filter(x=>/^https:\/\//.test(x.u||''));if(!f.length)return'';let n=0;return '<div class="fl">'+f.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${x.img?'📷 תמונה מהלוח'+(f.filter(y=>y.img).length>1?' '+(++n):''):(/^התחברות$/.test(x.t)?'🔗 קישור למשימה':'📄 '+esc(String(x.t).replace(/\.(pdf|docx?)$/i,'').slice(0,40)))}</a>`).join('')+'</div>'}
 function item(t,todo,c){
   const dd=days(t.due);
   const dueTxt=t.due?(todo&&dd!=null&&dd>=0&&dd<=3?`<span class="due">להגשה עד ${fmt(t.due)}${dd===0?' (היום)':dd===1?' (מחר)':''}</span>`:`להגשה עד ${fmt(t.due)}`):'';
@@ -132,7 +134,7 @@ function item(t,todo,c){
   const m=isMine(t);
   return `<div class="it${todo?' todo':''}${todo&&isNew(t)?' new':''}${m?' mine':''}">
    <div><div class="t">${esc(t.task)}${todo&&isNew(t)?'<span class="badge">חדש</span>':''}</div>
-   <div class="meta">${bits}</div></div>
+   <div class="meta">${bits}</div>${files(t)}</div>
    <div class="side">${t.url?`<a class="go" href="${esc(t.url)}" target="_blank" rel="noopener">לפתיחה</a>`:''}
    <label class="chk"><input type="checkbox" data-k="${esc(encodeURIComponent(key(t)))}" ${m?'checked':''}>עשיתי</label></div></div>`;
 }
