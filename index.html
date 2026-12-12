@@ -97,7 +97,7 @@ summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:
 Promise.all([fetch('data.json?'+Date.now()).then(r=>r.json()),fetch('classroom.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([D,C])=>{
 if(C&&Array.isArray(C.tasks)&&C.tasks.length){const keep=D.tasks.filter(t=>!t.loc.startsWith('קלאסרום'));D.tasks=keep.concat(C.tasks);D.updated=C.updated}
 const KW=[['מתמטיקה',/מתמטיקה|חשבון|כפל|חילוק|חיבור|חיסור|שאלות מילוליות|שברים/],['אנגלית',/אנגלית|smile/i],['מדעים',/מדע/],['תנ"ך',/תנ"?ך/],['שפה',/שפה|לשונית|מילים נרדפות|סיפור|קריאה|כתיבה|הבנת הנקרא/]];
-D.tasks=D.tasks.filter(t=>!/כל הכבוד|אין שיעורים|לומוצה/.test(t.task)).map(t=>{if(!t.subject||t.subject==='כללי'||t.subject==='כיתה ג1'){const k=KW.find(([,r])=>r.test(t.task));if(k)t.subject=k[0]}return t});
+D.tasks=D.tasks.filter(t=>!/כל הכבוד|אין שיעורים|לומוצה|^חג שמח|^היי\b|^שבת שלום/.test(t.task)).map(t=>{if(!t.subject||t.subject==='כללי'||t.subject==='כיתה ג1'){const k=KW.find(([,r])=>r.test(t.task));if(k)t.subject=k[0]}return t});
 const T=D.tasks;
 const PL=[
  {id:'galim',name:'גלים פרו',c:'var(--galim)',locs:['גלים פרו']},
