@@ -76,12 +76,45 @@ summary{cursor:pointer;font-weight:500;color:var(--mut);min-height:36px;display:
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
 @media(max-width:520px){.tab{min-height:84px;padding:10px 8px 12px}.tab .ct{font-size:28px}.tab .nm{font-size:13px}.it{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}}
 @media(prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+
+/* week board */
+:root{--test:light-dark(#d63a1f,#ff7a5c);--test-bg:light-dark(#fde9e4,#3a1f19);--info:light-dark(#b7791f,#f2b84b);--info-bg:light-dark(#fdf3dc,#342a14);--tip:light-dark(#2563b8,#7fb0ff);--tip-bg:light-dark(#e6effc,#17253a)}
+.week{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px clamp(12px,3vw,18px) 16px;margin-top:18px}
+.wkhead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.wkhead h2{margin:0;font-size:19px}
+.wknav{display:flex;gap:6px;align-items:center}
+.wknav button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;min-width:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;padding:0 8px;font-size:14px}
+.wknav button:focus-visible{outline:3px solid var(--ink)}
+.wknav .lbl{font-size:14px;font-weight:700;min-width:110px;text-align:center}
+.wsub{color:var(--mut);font-size:13px;margin-top:6px}
+.days{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.day{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#00000003,#ffffff05);display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 12px;align-items:start}
+.day.today{border:2px solid var(--new);background:light-dark(#ff5a3c0d,#ff5a3c14)}
+.day.past{opacity:.5}
+.dh{font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:flex-start;padding-top:4px}
+.dh span{color:var(--mut);font-weight:500;font-size:13px}
+.dh .tg{color:var(--new);font-size:12px;font-weight:800;font-style:normal}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ev{border-radius:8px;padding:6px 8px;font-size:13.5px;line-height:1.4;background:var(--kbg);border-inline-start:4px solid var(--k);display:block;color:inherit;text-decoration:none}
+.ev b{color:var(--k)}
+.ev.big{font-size:14.5px;padding:8px 9px}
+.ev .ln{display:block;color:inherit;text-decoration:none;margin-top:3px}
+.ev .ln.mine,.ev.mine{opacity:.45;text-decoration:line-through}
+.dempty{color:var(--mut);font-size:12.5px}
+.day.empty{padding:6px 12px}.day.empty .dh{padding-top:0;flex-direction:row;gap:8px;align-items:baseline}
+.wnext{all:unset;cursor:pointer;display:block;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.wnext b{color:var(--ink)}
+@media(max-width:560px){.day{grid-template-columns:minmax(0,1fr)}.dh{flex-direction:row;gap:8px;align-items:baseline}.its{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>משימות ושיעורי בית · ג1</h1>
   <div class="sub" id="sub"></div>
+  <section class="week" aria-labelledby="wk-h"><div class="wkhead"><h2 id="wk-h">🗓️ לוח שבועי</h2>
+    <div class="wknav"><button id="wprev" aria-label="שבוע קודם">›</button><span class="lbl" id="wlbl"></span><button id="wnext" aria-label="שבוע הבא">‹</button><button id="wnow">השבוע</button></div></div>
+    <div class="wsub">מבחנים, טיולים ואירועים, מה צריך להגיש בכל יום, ושיעורי הבית שניתנו באותו יום</div>
+    <div class="days" id="days"></div><button class="wnext" id="wup" hidden></button></section>
   <div class="modes" role="tablist" id="modes">
     <button class="mode" role="tab" data-m="board">לוח מודעות<small>כל מה שניתן לכיתה</small></button>
     <button class="mode" role="tab" data-m="diary">היומן שלי<small>מסמנים מה עשינו</small></button>
@@ -130,7 +163,7 @@ function files(t){const f=(t.files||[]).filter(x=>/^https:\/\//.test(x.u||''));i
 function item(t,todo,c){
   const dd=days(t.due);
   const dueTxt=t.due?(todo&&dd!=null&&dd>=0&&dd<=3?`<span class="due">להגשה עד ${fmt(t.due)}${dd===0?' (היום)':dd===1?' (מחר)':''}</span>`:`להגשה עד ${fmt(t.due)}`):'';
-  const bits=[`<b>${esc(subj(t))}</b>`,t.given&&`ניתן ${fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
+  const bits=[`<b>${esc(subj(t))}</b>`,t.given&&`ניתן ${days(t.given)===0?'<b style="color:var(--new)">היום</b> ('+fmt(t.given)+')':days(t.given)===-1?'אתמול ('+fmt(t.given)+')':fmt(t.given)}`,dueTxt,t.teacher&&esc(t.teacher)].filter(Boolean).join(' · ');
   const m=isMine(t);
   return `<div class="it${todo?' todo':''}${todo&&isNew(t)?' new':''}${m?' mine':''}">
    <div><div class="t">${esc(t.task)}${todo&&isNew(t)?'<span class="badge">חדש</span>':''}</div>
@@ -138,7 +171,41 @@ function item(t,todo,c){
    <div class="side">${t.url?`<a class="go" href="${esc(t.url)}" target="_blank" rel="noopener">לפתיחה</a>`:''}
    <label class="chk"><input type="checkbox" data-k="${esc(encodeURIComponent(key(t)))}" ${m?'checked':''}>עשיתי</label></div></div>`;
 }
-function render(){
+
+const KIND={'מבחן':['var(--test)','var(--test-bg)','📝'],'טיול':['var(--class)','light-dark(#e3f4e8,#15301e)','🚌'],'הודעה':['var(--info)','var(--info-bg)','📣'],'המלצה':['var(--tip)','var(--tip-bg)','💡']};
+let wk=today.getDay()===6?1:0;
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function dayItems(k){
+  const out=[];const nu=new Set();
+  (D.notices||[]).filter(n=>n.date===k).forEach(n=>{nu.add(n.url);const [c,bg,ic]=KIND[n.kind]||KIND['הודעה'];
+    out.push(`<a class="ev big" style="--k:${c};--kbg:${bg}" ${n.url?`href="${esc(n.url)}" target="_blank" rel="noopener"`:''}><b>${ic} ${esc(n.kind)}:</b> ${esc(n.title)}${n.details&&n.details.length?`<span class="ln" style="color:var(--mut);font-size:12.5px">${esc(n.details[0])}</span>`:''}</a>`)});
+  PL.forEach(p=>{const L=T.filter(t=>t.due===k&&!nu.has(t.url)&&p.locs.includes(t.loc));if(!L.length)return;
+    out.push(`<div class="ev" style="--k:${p.c};--kbg:light-dark(#00000008,#ffffff0a)"><b>⏰ להגיש ב${esc(p.name)}${L.length>1?` (${L.length})`:''}:</b>${L.map(t=>`<a class="ln${isMine(t)?' mine':''}" href="${esc(t.url)}" target="_blank" rel="noopener">• ${esc(t.task)}</a>`).join('')}</div>`)});
+  const H=T.filter(t=>t.loc==='קלאסרום – שיעורי בית'&&t.given===k);
+  if(H.length)out.push(`<div class="ev" style="--k:var(--class);--kbg:light-dark(#1e7d3a0d,#5fd07f12)"><b>📒 שיעורי בית${H.length>1?` (${H.length})`:''}:</b>${H.map(t=>`<a class="ln${isMine(t)?' mine':''}" href="${esc(t.url)}" target="_blank" rel="noopener">• ${esc(t.task)}</a>`).join('')}</div>`);
+  return out;
+}
+function renderWeek(){
+  const s=new Date(today);s.setDate(s.getDate()-s.getDay()+7*wk);
+  const ds=[...Array(7)].map((_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d});
+  let show=ds.slice(0,6);if(dayItems(iso(ds[6])).length)show=ds;
+  document.getElementById('days').innerHTML=show.map(d=>{const k=iso(d);const it=dayItems(k);const dd=days(k);
+    return `<div class="day${dd===0?' today':''}${dd<0?' past':''}${it.length?'':' empty'}"><div class="dh">${DN[d.getDay()]}<span>${fmt(k)}</span>${dd===0?'<em class="tg">היום</em>':dd===1?'<em class="tg">מחר</em>':''}</div>${it.length?`<div class="its">${it.join('')}</div>`:'<div class="dempty">אין כלום</div>'}</div>`}).join('');
+  document.getElementById('wlbl').textContent=(wk===0?'השבוע · ':wk===1?'שבוע הבא · ':wk===-1?'שבוע שעבר · ':'')+fmt(iso(ds[0]))+'–'+fmt(iso(ds[5]));
+  const end=iso(ds[6]);
+  const up=[...(D.notices||[]).filter(n=>n.date&&n.date>end).map(n=>({d:n.date,t:(KIND[n.kind]||KIND['הודעה'])[2]+' '+n.title})),
+    ...T.filter(t=>t.due&&t.due>end&&!isMine(t)&&PL.some(p=>p.locs.includes(t.loc))).map(t=>({d:t.due,t:'⏰ להגיש: '+(t.subject?t.subject+' – ':'')+t.task}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const u=document.getElementById('wup');
+  if(up.length){const f=up[0];const same=up.filter(x=>x.d===f.d).length;u.hidden=false;
+    u.innerHTML=`בהמשך: <b>${esc(f.t)}</b>${same>1?` ועוד ${same-1}`:''} · ${fmt(f.d)} (בעוד ${days(f.d)} ימים) ‹`;
+    u.onclick=()=>{const t=new Date(f.d+'T00:00:00');const s0=new Date(today);s0.setDate(s0.getDate()-s0.getDay());wk=Math.floor((t-s0)/864e5/7);renderWeek()}}
+  else u.hidden=true;
+}
+document.getElementById('wprev').onclick=()=>{wk--;renderWeek()};
+document.getElementById('wnext').onclick=()=>{wk++;renderWeek()};
+document.getElementById('wnow').onclick=()=>{wk=today.getDay()===6?1:0;renderWeek()};
+function render(){renderWeek();
   document.body.classList.toggle('board',mode==='board');
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.m===mode)));
   const order=['מתמטיקה','שפה','אנגלית','מדעים','תנ"ך','תורה','מסע עולמי','באים בטוב'];
