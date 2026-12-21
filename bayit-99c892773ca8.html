@@ -262,15 +262,30 @@ let pm={};try{pm=JSON.parse(localStorage.getItem('g1-plan')||'{}')}catch(_){}
 const savePm=()=>{try{localStorage.setItem('g1-plan',JSON.stringify(pm))}catch(_){}};
 const markOf=t=>{const v=fam&&remote?remote[h8(key(t))]:mine[key(t)];return v?String(v):''};
 const GAMES=[['גלים פרו','https://pro.galim.org.il/'],['אופק','https://students.myofek.cet.ac.il/he']];
-const ORD={hw:0,ph:0,test:1,task:2,fun:3};
+const TT={0:[['שפה','חוברת עולמות, ספר קריאה, מחברת גדולה, קלסר מנילה'],['שפה','חוברת עולמות, מחברת גדולה, קלסר מנילה'],['מתמטיקה','מארז ספרים, מחברת משובצת גדולה, לוח + טוש מחיק'],['מסע עולמי','חוברת "ישראל – הבית שלנו", מחברת'],['כישורי חיים','מחברת שניתנת בבית החינוך']],
+ 1:[['שפה','ספר קריאה, מחברת גדולה'],['גיאומטריה','ספר גיאומטריה, מחברת משובצת, סרגל + סרגל משולש, לוח + טוש מחיק'],['שפה','חוברת עולמות, מחברת גדולה'],['אנגלית',"Student's Book, Jet 1 Notebook, חוברת עבודה תכלת, מחברת ספירלה A4"],['חווה חקלאית','בגדים נוחים, כובע, בקבוק מים']],
+ 2:[['מתמטיקה','מארז ספרים, מחברת משובצת גדולה, לוח + טוש מחיק'],['מתמטיקה','מארז ספרים, מחברת משובצת גדולה, לוח + טוש מחיק'],['שפה','חוברת עולמות, מחברת גדולה, קלסר מנילה'],['שפה','ספר קריאה, מחברת גדולה'],['מסע עולמי','מחברת קטנה, חוברת "ישראל – הבית שלנו"'],['משחוק','']],
+ 3:[['מתמטיקה','מארז ספרים, מחברת משובצת גדולה, לוח + טוש מחיק'],['אנגלית',"Student's Book, Jet 1 Notebook, חוברת עבודה תכלת, מחברת ספירלה A4, תיקיית דפים"],['גיאומטריה','ספר גיאומטריה, מחברת משובצת, סרגל + סרגל משולש'],['שפה','ספר קריאה, מחברת גדולה'],['שפה','ספר קריאה, מחברת גדולה']],
+ 4:[['תנ"ך','חומש בראשית, מחברת קטנה'],['מפתח הל"ב','מחברת (אפשר קטנה)'],['חנ"ג','בגדי ספורט, נעלי ספורט, בקבוק מים'],['תנ"ך','חומש בראשית, מחברת קטנה'],['מדעים','ספר "במבט חדש", מחברת']],
+ 5:[['חנ"ג','בגדי ספורט, נעלי ספורט, בקבוק מים'],['מוזיקה','קלסר טבעות קשיח, דפי פוליו שורה, שמרדפים'],['אומנות','ציוד אמנות אישי + בלוק ציור']]};
+const HWS={'שפה':['שפה'],'מתמטיקה':['מתמטיקה'],'אנגלית':['אנגלית'],'מדעים':['מדעים'],'תנ"ך':['תנ"ך'],'תורה':['תנ"ך'],'מסע עולמי':['מסע עולמי']};
+const nextSchool=d=>{let x=addD(d,1);while(x.getDay()===6)x=addD(x,1);return x};
+const isOff=k=>(D.notices||[]).some(n=>n.date===k&&/חופש/.test(n.title));
+function dueOf(t){const g=new Date(t.given+'T00:00:00'),L=HWS[subj(t)];
+  for(let i=1;i<=14;i++){const d=addD(g,i),w=d.getDay();if(w===6||isOff(iso(d)))continue;if(!L||(TT[w]||[]).some(x=>L.includes(x[0])))return d}
+  return nextSchool(g)}
+const ORD={hw:0,ph:0,test:1,task:2,bag:3,fun:4};
 const dl=t=>t.due||(t.given?iso(addD(new Date(t.given+'T00:00:00'),14)):'9999-12-31');
 function buildPlan(){
   const N=8,P=[...Array(N)].map((_,i)=>{const d=addD(today,i),w=d.getDay();return{d,k:iso(d),w,items:[],cap:w===6?0:w===5?35:55,used:0}});
   const tk=iso(today);
-  // 1. homework from the class diary
-  const hw=T.filter(t=>t.loc==='קלאסרום – שיעורי בית'&&t.given===tk);
-  hw.forEach(t=>P[0].items.push({kind:'hw',t,min:15,why:'שיעורי בית שניתנו היום, למחר'}));
-  P.forEach((o,i)=>{if(o.w<5&&(i>0||!hw.some(t=>t.given===tk)))o.items.push({kind:'ph',min:15,id:'ph|'+o.k,why:'מופיעים כאן לבד ברגע שנרשמים בקלאסרום'})});
+  // 1. homework, each on the evening before its next lesson in the timetable
+  const hw=T.filter(t=>t.loc==='קלאסרום – שיעורי בית'&&t.given&&days(t.given)>=-10&&days(t.given)<=0);
+  hw.forEach(t=>{const due=dueOf(t),dk=iso(due);if(days(dk)<1)return;
+    if(isMine(t)&&markOf(t)!==tk)return;
+    let w=addD(due,-1);if(w.getDay()===6)w=addD(w,-1);let i=Math.max(0,days(iso(w)));if(i>=N)return;
+    P[i].items.push({kind:'hw',t,min:15,why:`לשיעור ${subj(t)} ביום ${DN[due.getDay()]} (${fmt(dk)})`+(days(dk)===1?' – מחר!':'')})});
+  P.forEach((o,i)=>{if(o.w<5&&i>0)o.items.push({kind:'ph',min:15,id:'ph|'+o.k,why:'מופיעים כאן לבד ברגע שנרשמים בקלאסרום'})});
   // ONE extra task a day (TWO on Wednesday) (besides that day's homework): test prep when the test is close, else a platform task, else test prep
   const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date&&days(n.date)>0&&days(n.date)<=14).sort((x,y)=>x.date.localeCompare(y.date));
   const testSub=new Set(tests.map(n=>n.subject));
@@ -292,6 +307,7 @@ function buildPlan(){
     o.items.push({kind:'task',t,min,why:[t.due?`להגשה עד ${fmt(t.due)}${dd<=2?' – דחוף':''}`:t.given?'ניתן ב־'+fmt(t.given)+', בלי תאריך הגשה':'משימה פתוחה בלי תאריך',testSub.has(subj(t))?'עוזר גם למבחן':''].filter(Boolean).join(' · ')});
   }
   P.forEach((o,i)=>{if(o.cap&&!has(o)){const n=tests.find(n=>days(n.date)-i>=1);if(n)prep(o,i,n)}});
+  P.forEach(o=>{const nd=nextSchool(o.d),nk=iso(nd);if(isOff(nk))return;o.items.push({kind:'bag',min:5,id:'bag|'+o.k,nd,nk})});
   // 4. games, every day
   P.forEach(o=>o.items.push({kind:'fun',min:30,id:'fun|'+o.k,why:o.w===6?'שבת – רק אם בא לו':'אחרי המשימות, כפרס'}));
   P.forEach(o=>o.items.sort((a,b)=>ORD[a.kind]-ORD[b.kind]));
@@ -303,12 +319,15 @@ setInterval(()=>{const b=document.getElementById('tmr');if(b&&tEnd)b.textContent
 function renderPlan(){
   const{P,rest}=buildPlan();const o=P[pday];
   document.getElementById('pdays').innerHTML=P.map((x,i)=>`<button class="pd" type="button" data-i="${i}" aria-pressed="${i===pday}">${i===0?'היום':i===1?'מחר':DN[x.w]}<small>${fmt(x.k)}</small></button>`).join('');
-  const work=o.items.filter(x=>x.kind!=='fun').reduce((a,x)=>a+x.min,0);
+  const work=o.items.filter(x=>x.kind!=='fun'&&x.kind!=='bag').reduce((a,x)=>a+x.min,0);
   let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית ועוד שתי משימות.':'שיעורי הבית ועוד משימה אחת בלבד.'}</div>`;
   h+=o.items.map((x,i)=>{
     const t=x.t,num=`<span class="n">${i+1}</span>`,min=`<span class="min">${x.min} דק'</span>`;
     if(x.kind==='fun')return `<div class="ps fun${pm[x.id]?' done':''}">${num}<div><div class="t">🎮 משחקים בגלים פרו או באופק</div><div class="why">${esc(x.why)}</div></div>${min}
       <div class="act"><div class="fl" style="margin:0">${GAMES.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>${pday===0?`<button class="tmr" id="tmr" type="button">${tTxt()}</button>`:''}<label class="chk pchk"><input type="checkbox" data-pk="${x.id}" ${pm[x.id]?'checked':''}>שיחקתי</label></div></div>`;
+    if(x.kind==='bag'){const L=TT[x.nd.getDay()]||[],gear=[...new Set(L.flatMap(l=>l[1].split(/,\s*/)).filter(Boolean))],tst=(D.notices||[]).filter(n=>n.date===x.nk);
+      return `<div class="ps${pm[x.id]?' done':''}" style="--k:var(--info)">${num}<div><div class="t">🎒 מסדרים תיק ל${DN[x.nd.getDay()]}</div><div class="why">יש: ${esc([...new Set(L.map(l=>l[0]))].join(' · '))}</div>${tst.map(n=>`<div class="why" style="color:var(--test);font-weight:700">${esc((KIND[n.kind]||KIND['הודעה'])[2]+' '+n.title)}</div>`).join('')}<div class="why">להכניס: ${esc(gear.join(' · '))}</div></div>${min}
+      <div class="act"><label class="chk pchk"><input type="checkbox" data-pk="${x.id}" ${pm[x.id]?'checked':''}>התיק מוכן</label></div></div>`}
     if(x.kind==='ph')return `<div class="ps${pm[x.id]?' done':''}" style="--k:var(--class)">${num}<div><div class="t">📒 שיעורי הבית של אותו יום</div><div class="why">${esc(x.why)}</div></div>${min}
       <div class="act"><label class="chk pchk"><input type="checkbox" data-pk="${x.id}" ${pm[x.id]?'checked':''}>עשיתי</label></div></div>`;
     if(x.kind==='test'){const n=x.n;return `<div class="ps${pm[x.id]?' done':''}" style="--k:var(--test)">${num}<div><div class="t">📝 חזרה ל${esc(n.title)}</div><div class="why">${esc(x.why)}</div></div>${min}
