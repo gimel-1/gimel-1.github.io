@@ -275,6 +275,19 @@ const isOff=k=>(D.notices||[]).some(n=>n.date===k&&/חופש/.test(n.title));
 function dueOf(t){const g=new Date(t.given+'T00:00:00'),L=HWS[subj(t)];
   for(let i=1;i<=14;i++){const d=addD(g,i),w=d.getDay();if(w===6||isOff(iso(d)))continue;if(!L||(TT[w]||[]).some(x=>L.includes(x[0])))return d}
   return nextSchool(g)}
+const ENT='2027-01-04';
+const ENP={'2026-12-21':'אותיות Aa ו־Bb: לכתוב כל אות 5 פעמים, גדולה וקטנה. לומר מה האות הראשונה ב: banana, boy, avocado, ambulance',
+ '2026-12-22':'אותיות Nn, Dd, Gg: לכתוב כל אות 5 פעמים. לומר מה האות הראשונה ב: nose, notebook, dad, grandma, girl',
+ '2026-12-23':'מילים, חלק 1: cat, duck, computer, box, notebook, gift. ההורה אומר מילה, איתי מצייר או מצביע',
+ '2026-12-24':'מילים, חלק 2: brother, sister, grandpa, mouth, nose. להצביע על הפה ועל האף, ולומר מי במשפחה',
+ '2026-12-25':'מילים, חלק 3: apple, banana, guitar, white, desk, book, bag. לחפש בבית ולהגיד באנגלית',
+ '2026-12-27':'מספרים 0–12: לספור בקול קדימה ואחורה. ההורה אומר מספר באנגלית ואיתי כותב אותו',
+ '2026-12-28':"משפטים לשיחה: What's your name? · How are you? – I'm fine, thank you · I see a big house. משחק תפקידים",
+ '2026-12-29':'כתיבה באותיות קטנות: הכתבה של bag, and, banana, dad, band. לבדוק יחד ולתקן',
+ '2026-12-30':'תרגום לעברית: banana, and, dad, Look!, I am. ואז הפוך: ההורה אומר בעברית ואיתי באנגלית',
+ '2026-12-31':'קריאה: Look! A bag. · I am Dan. · Ann and dad. · I am bad. · Look! Dana and a banana. לקרוא בקול פעמיים',
+ '2027-01-01':'חזרה על המילים שהיו קשות השבוע (קצר, 10 דקות)',
+ '2027-01-03':'מבחן קטן בבית: 5 מילים בהכתבה, לקרוא 3 משפטים, ספירה עד 12. ואז ללכת לישון מוקדם 🙂'};
 const ORD={hw:0,ph:0,test:1,task:2,bag:3,fun:4};
 const dl=t=>t.due||(t.given?iso(addD(new Date(t.given+'T00:00:00'),14)):'9999-12-31');
 function buildPlan(){
@@ -288,9 +301,11 @@ function buildPlan(){
     P[i].items.push({kind:'hw',t,min:15,why:`לשיעור ${subj(t)} ביום ${DN[due.getDay()]} (${fmt(dk)})`+(days(dk)===1?' – מחר!':'')})});
   P.forEach((o,i)=>{if(o.w<5&&i>0)o.items.push({kind:'ph',min:15,id:'ph|'+o.k,why:'מופיעים כאן לבד ברגע שנרשמים בקלאסרום'})});
   // ONE extra task a day (TWO on Wednesday) (besides that day's homework): test prep when the test is close, else a platform task, else test prep
-  const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date&&days(n.date)>0&&days(n.date)<=14).sort((x,y)=>x.date.localeCompare(y.date));
-  const testSub=new Set(tests.map(n=>n.subject));
-  const has=o=>o.items.filter(x=>x.kind==='task'||x.kind==='test').length>=(o.w===3?2:1);
+  const enN=(D.notices||[]).find(n=>n.date===ENT&&n.kind==='מבחן');
+  P.forEach(o=>{const w=ENP[o.k];if(w&&enN){const left=days(ENT)-days(o.k);o.items.push({kind:'test',extra:1,n:enN,min:left<=3?20:15,id:'prep|'+ENT+'|'+o.k,why:`בעוד ${left} ${left===1?'יום':'ימים'} · היום: `+w})}});
+  const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date!==ENT&&n.date&&days(n.date)>0&&days(n.date)<=14).sort((x,y)=>x.date.localeCompare(y.date));
+  const testSub=new Set(tests.map(n=>n.subject));if(enN)testSub.add(enN.subject);
+  const has=o=>o.items.filter(x=>(x.kind==='task'||x.kind==='test')&&!x.extra).length>=(o.w===3?2:1);
   const prep=(o,i,n)=>{const left=days(n.date)-i,det=n.details||[];
     o.items.push({kind:'test',n,min:left<=3?20:15,id:'prep|'+n.date+'|'+o.k,
       why:`המבחן ב${fmt(n.date)}, בעוד ${left} ${left===1?'יום':'ימים'}`+(det.length?' · היום: '+det[i%det.length]:'')})};
@@ -321,7 +336,7 @@ function renderPlan(){
   const{P,rest}=buildPlan();const o=P[pday];
   document.getElementById('pdays').innerHTML=P.map((x,i)=>`<button class="pd" type="button" data-i="${i}" aria-pressed="${i===pday}">${i===0?'היום':i===1?'מחר':DN[x.w]}<small>${fmt(x.k)}</small></button>`).join('');
   const work=o.items.filter(x=>x.kind!=='fun'&&x.kind!=='bag').reduce((a,x)=>a+x.min,0);
-  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית ועוד שתי משימות.':'שיעורי הבית ועוד משימה אחת בלבד.'}</div>`;
+  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית, הכנה למבחן ועוד שתי משימות.':'שיעורי הבית, הכנה למבחן באנגלית ועוד משימה אחת.'}</div>`;
   h+=o.items.map((x,i)=>{
     const t=x.t,num=`<span class="n">${i+1}</span>`,min=`<span class="min">${x.min} דק'</span>`;
     if(x.kind==='fun')return `<div class="ps fun${pm[x.id]?' done':''}">${num}<div><div class="t">🎮 משחקים בגלים פרו או באופק</div><div class="why">${esc(x.why)}</div></div>${min}
