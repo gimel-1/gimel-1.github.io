@@ -271,30 +271,27 @@ function buildPlan(){
   const hw=T.filter(t=>t.loc==='קלאסרום – שיעורי בית'&&t.given===tk);
   hw.forEach(t=>P[0].items.push({kind:'hw',t,min:15,why:'שיעורי בית שניתנו היום, למחר'}));
   P.forEach((o,i)=>{if(o.w<5&&(i>0||!hw.some(t=>t.given===tk)))o.items.push({kind:'ph',min:15,id:'ph|'+o.k,why:'מופיעים כאן לבד ברגע שנרשמים בקלאסרום'})});
-  // 2. test prep, a little every day, one topic a day
-  const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date&&days(n.date)>0&&days(n.date)<=14);
-  tests.forEach(n=>P.forEach((o,i)=>{const left=days(n.date)-i;if(!o.cap||left<1)return;const det=n.details||[];
-    o.items.push({kind:'test',n,min:left<=3?20:10,id:'prep|'+n.date+'|'+o.k,
-      why:`המבחן ב${fmt(n.date)}, בעוד ${left} ${left===1?'יום':'ימים'}`+(det.length?' · היום: '+det[(days(n.date)-left)%det.length]:'')})}));
+  // ONE extra task a day (TWO on Wednesday) (besides that day's homework): test prep when the test is close, else a platform task, else test prep
+  const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date&&days(n.date)>0&&days(n.date)<=14).sort((x,y)=>x.date.localeCompare(y.date));
   const testSub=new Set(tests.map(n=>n.subject));
-  P.forEach(o=>o.used=o.items.reduce((a,x)=>a+x.min,0));
-  // 3. platform tasks, earliest deadline first, about one a day
+  const has=o=>o.items.filter(x=>x.kind==='task'||x.kind==='test').length>=(o.w===3?2:1);
+  const prep=(o,i,n)=>{const left=days(n.date)-i,det=n.details||[];
+    o.items.push({kind:'test',n,min:left<=3?20:15,id:'prep|'+n.date+'|'+o.k,
+      why:`המבחן ב${fmt(n.date)}, בעוד ${left} ${left===1?'יום':'ימים'}`+(det.length?' · היום: '+det[i%det.length]:'')})};
+  P.forEach((o,i)=>{if(!o.cap)return;const n=tests.find(n=>{const l=days(n.date)-i;return l>=1&&l<=3});if(n)prep(o,i,n)});
   const open=T.filter(t=>(t.loc==='גלים פרו'||t.loc==='אופק'||t.loc==='קלאסרום – מטלות')&&(t.due?days(t.due)>=0:(t.loc==='אופק'||(t.given&&days(t.given)>=-14))));
   open.sort((a,b)=>dl(a).localeCompare(dl(b))||(testSub.has(subj(b))-testSub.has(subj(a)))||(b.given||'').localeCompare(a.given||''));
   let rest=0;
   for(const t of open){
-    const m=markOf(t);
-    if(m===tk){P[0].items.push({kind:'task',t,min:t.loc==='גלים פרו'?20:15,why:'בוצע היום 👏'});continue}
+    const m=markOf(t),min=t.loc==='גלים פרו'?20:15;
+    if(m===tk){P[0].items.push({kind:'task',t,min,why:'בוצע היום 👏'});continue}
     if(m)continue;
-    const min=t.loc==='גלים פרו'?20:15;
-    const ok=P.filter(o=>o.cap&&o.k<=dl(t));
-    let o=ok.find(o=>o.used+min<=o.cap||!o.items.some(x=>x.kind==='task'));
-    if(!o&&ok.length&&dl(t)!=='9999-12-31')o=ok[0];
+    const o=P.find(o=>o.cap&&o.k<=dl(t)&&!has(o));
     if(!o){rest++;continue}
-    o.used+=min;
     const dd=t.due?days(t.due):null;
     o.items.push({kind:'task',t,min,why:[t.due?`להגשה עד ${fmt(t.due)}${dd<=2?' – דחוף':''}`:t.given?'ניתן ב־'+fmt(t.given)+', בלי תאריך הגשה':'משימה פתוחה בלי תאריך',testSub.has(subj(t))?'עוזר גם למבחן':''].filter(Boolean).join(' · ')});
   }
+  P.forEach((o,i)=>{if(o.cap&&!has(o)){const n=tests.find(n=>days(n.date)-i>=1);if(n)prep(o,i,n)}});
   // 4. games, every day
   P.forEach(o=>o.items.push({kind:'fun',min:30,id:'fun|'+o.k,why:o.w===6?'שבת – רק אם בא לו':'אחרי המשימות, כפרס'}));
   P.forEach(o=>o.items.sort((a,b)=>ORD[a.kind]-ORD[b.kind]));
@@ -307,7 +304,7 @@ function renderPlan(){
   const{P,rest}=buildPlan();const o=P[pday];
   document.getElementById('pdays').innerHTML=P.map((x,i)=>`<button class="pd" type="button" data-i="${i}" aria-pressed="${i===pday}">${i===0?'היום':i===1?'מחר':DN[x.w]}<small>${fmt(x.k)}</small></button>`).join('');
   const work=o.items.filter(x=>x.kind!=='fun').reduce((a,x)=>a+x.min,0);
-  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. מסדרים מהחשוב לפחות חשוב.</div>`;
+  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית ועוד שתי משימות.':'שיעורי הבית ועוד משימה אחת בלבד.'}</div>`;
   h+=o.items.map((x,i)=>{
     const t=x.t,num=`<span class="n">${i+1}</span>`,min=`<span class="min">${x.min} דק'</span>`;
     if(x.kind==='fun')return `<div class="ps fun${pm[x.id]?' done':''}">${num}<div><div class="t">🎮 משחקים בגלים פרו או באופק</div><div class="why">${esc(x.why)}</div></div>${min}
@@ -320,7 +317,7 @@ function renderPlan(){
     return `<div class="ps${m?' done':''}" style="--k:${p.c}">${num}<div><div class="t">${x.kind==='hw'?'📒 ':''}${esc(subj(t))}: ${esc(t.task)}</div><div class="why">${esc(p.name)} · ${esc(x.why)}</div>${files(t)}</div>${min}
       <div class="act">${t.url?`<a class="go" href="${esc(t.url)}" target="_blank" rel="noopener">לפתיחה</a>`:''}<label class="chk pchk"><input type="checkbox" data-k="${esc(encodeURIComponent(key(t)))}" ${m?'checked':''}>עשיתי</label></div></div>`;
   }).join('');
-  if(rest)h+=`<div class="pnote">ועוד ${rest} משימות בלי תאריך שייכנסו לתכנית כשיתפנה מקום.</div>`;
+  if(rest)h+=`<div class="pnote">ועוד ${rest} משימות שייכנסו לתכנית בימים הבאים, אחת ביום (שתיים ברביעי).</div>`;
   h+=`<div class="pnote">התכנית מסתדרת לבד: מה שמסמנים "עשיתי" יוצא, והשאר זז קדימה. הסימונים נשמרים במכשיר הזה.</div>`;
   document.getElementById('pbody').innerHTML=h;
 }
