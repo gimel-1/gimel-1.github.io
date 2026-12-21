@@ -302,7 +302,7 @@ function buildPlan(){
   P.forEach((o,i)=>{if(o.w<5&&i>0)o.items.push({kind:'ph',min:15,id:'ph|'+o.k,why:'מופיעים כאן לבד ברגע שנרשמים בקלאסרום'})});
   // ONE extra task a day (TWO on Wednesday) (besides that day's homework): test prep when the test is close, else a platform task, else test prep
   const enN=(D.notices||[]).find(n=>n.date===ENT&&n.kind==='מבחן');
-  P.forEach(o=>{const w=ENP[o.k];if(w&&enN){const left=days(ENT)-days(o.k);o.items.push({kind:'test',extra:1,n:enN,min:left<=3?20:15,id:'prep|'+ENT+'|'+o.k,why:`בעוד ${left} ${left===1?'יום':'ימים'} · היום: `+w})}});
+  P.forEach(o=>{const w=ENP[o.k];if(w&&enN){const left=days(ENT)-days(o.k);o.items.push({kind:'test',n:enN,min:left<=3?15:10,id:'prep|'+ENT+'|'+o.k,why:`בעוד ${left} ${left===1?'יום':'ימים'} · היום: `+w})}});
   const tests=(D.notices||[]).filter(n=>n.kind==='מבחן'&&n.date!==ENT&&n.date&&days(n.date)>0&&days(n.date)<=14).sort((x,y)=>x.date.localeCompare(y.date));
   const testSub=new Set(tests.map(n=>n.subject));if(enN)testSub.add(enN.subject);
   const has=o=>o.items.filter(x=>(x.kind==='task'||x.kind==='test')&&!x.extra).length>=(o.w===3?2:1);
@@ -336,7 +336,7 @@ function renderPlan(){
   const{P,rest}=buildPlan();const o=P[pday];
   document.getElementById('pdays').innerHTML=P.map((x,i)=>`<button class="pd" type="button" data-i="${i}" aria-pressed="${i===pday}">${i===0?'היום':i===1?'מחר':DN[x.w]}<small>${fmt(x.k)}</small></button>`).join('');
   const work=o.items.filter(x=>x.kind!=='fun'&&x.kind!=='bag').reduce((a,x)=>a+x.min,0);
-  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית, הכנה למבחן ועוד שתי משימות.':'שיעורי הבית, הכנה למבחן באנגלית ועוד משימה אחת.'}</div>`;
+  let h=`<div class="psum">${o.w===6?'שבת – יום מנוחה. ':''}${work?`בערך <b>${work} דקות</b> משימות, ואחר כך `:''}<b>30 דקות משחקים</b>. ${o.w===3?'רביעי: שיעורי הבית ועוד שני דברים.':'שיעורי הבית ועוד דבר אחד (עד המבחן זו ההכנה לאנגלית).'}</div>`;
   h+=o.items.map((x,i)=>{
     const t=x.t,num=`<span class="n">${i+1}</span>`,min=`<span class="min">${x.min} דק'</span>`;
     if(x.kind==='fun')return `<div class="ps fun${pm[x.id]?' done':''}">${num}<div><div class="t">🎮 משחקים בגלים פרו או באופק</div><div class="why">${esc(x.why)}</div></div>${min}
